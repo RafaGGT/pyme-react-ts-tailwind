@@ -11,6 +11,8 @@ interface AuthContextType {
   login: (datos: LoginDTO) => Promise<void>;
   registrar: (datos: RegisterDTO) => Promise<void>;
   logout: () => void;
+  // Permite actualizar el usuario en el contexto sin volver a loguearse (ej. tras editar el perfil)
+  setUsuario: (usuario: DetallesUsuarioDTO) => void;
 }
 
 // Creamos el contexto de autenticación con un valor inicial indefinido.
@@ -76,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         registrar,
         logout,
+        setUsuario,
       }}
     >
       {children}

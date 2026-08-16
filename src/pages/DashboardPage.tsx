@@ -1,13 +1,32 @@
-import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
 
 export default function DashboardPage() {
-  const { usuario, logout } = useAuth();
+  const navigate = useNavigate();
 
   return (
-    <div>
-      <h1>Bienvenido, {usuario?.nombre}</h1>
-      <p>Rol: {usuario?.role}</p>
-      <button onClick={logout}>Cerrar sesión</button>
+    <div className="min-h-lvh w-full bg-gray-50">
+      <Navbar />
+
+      <main className="w-full px-6 py-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+          <div
+            onClick={() => navigate("/clientes")}
+            className="bg-white rounded-lg shadow p-5 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer"
+          >
+            <h3 className="font-semibold text-gray-800">Clientes</h3>
+            <p className="text-sm text-gray-500 mt-1">Ver y registrar clientes</p>
+          </div>
+          <div className="bg-white rounded-lg shadow p-5 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
+            <h3 className="font-semibold text-gray-800">Inventario</h3>
+            <p className="text-sm text-gray-500 mt-1">Próximamente</p>
+          </div>
+          <div className="bg-white rounded-lg shadow p-5 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
+            <h3 className="font-semibold text-gray-800">Ventas</h3>
+            <p className="text-sm text-gray-500 mt-1">Próximamente</p>
+          </div>
+        </div>
+      </main>
     </div>
   );
 }

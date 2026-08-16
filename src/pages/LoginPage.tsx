@@ -1,27 +1,36 @@
 import { useState, useRef, type FormEvent } from "react";
+import { useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { parseLoginError, type AppError } from "../api/auth/errorHandling";
+import { parseApiError, type ApiError } from "../api/errorHandling";
 
 export default function LoginPage() {
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<AppError | null>(null);
   const [loading, setLoading] = useState(false);
-  const isSubmitting = useRef(false); // guard síncrono, no depende del render
+  const isSubmitting = useRef(false);
+
+  // 👇 va DESPUÉS de todos los hooks (useState, useRef, etc.)
+  //    y ANTES del return del JSX
+  if (isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
 
-    if (isSubmitting.current) return; // bloquea inmediatamente, sin esperar re-render
+    if (isSubmitting.current) return;
     isSubmitting.current = true;
 
     setError(null);
     setLoading(true);
     try {
       await login({ username, password });
+      navigate("/");
     } catch (err) {
-      setError(parseLoginError(err));
+      setError(parseApiError(err));
     } finally {
       setLoading(false);
       isSubmitting.current = false;
@@ -29,8 +38,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="container mx-auto max-w-md p-4 bg-teal-300 rounded shadow">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 bg-cyan-300 p-8 rounded shadow-md w-80">
         <h1>Iniciar sesión</h1>
 
         <label htmlFor="username">Usuario</label>

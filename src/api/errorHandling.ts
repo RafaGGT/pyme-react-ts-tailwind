@@ -1,20 +1,21 @@
 import axios from "axios";
 
-export type LoginErrorType =
-  | "invalid_credentials"
-  | "account_disabled"
+export type ApiErrorType =
+  | "bad_request"
+  | "unauthorized"
+  | "forbidden"
+  | "conflict"
   | "rate_limited"
-  | "validation"
   | "network"
   | "server"
   | "unknown";
 
-export interface AppError {
-  type: LoginErrorType;
+export interface ApiError {
+  type: ApiErrorType;
   message: string;
 }
 
-export function parseLoginError(error: unknown): AppError {
+export function parseApiError(error: unknown): ApiError {
   if (!axios.isAxiosError(error)) {
     return { type: "unknown", message: "Ocurrió un error inesperado." };
   }
@@ -34,13 +35,13 @@ export function parseLoginError(error: unknown): AppError {
 
   switch (status) {
     case 400:
-      return { type: "validation", message };
+      return { type: "bad_request", message };
     case 401:
-      return { type: "invalid_credentials", message };
+      return { type: "unauthorized", message };
     case 403:
-      // DisabledException y AuthorizationDeniedException devuelven ambos 403 --
-      // el status no los distingue, pero el mensaje de texto sí lo hace.
-      return { type: "account_disabled", message };
+      return { type: "forbidden", message };
+    case 409:
+      return { type: "conflict", message };
     case 429:
       return { type: "rate_limited", message };
     default:
