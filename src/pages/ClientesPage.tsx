@@ -15,6 +15,7 @@ export default function ClientesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ApiError | null>(null);
   const [desactivandoId, setDesactivandoId] = useState<number | null>(null);
+  const [deactivateError, setDeactivateError] = useState<string | null>(null);
 
   useEffect(() => {
     clienteService
@@ -29,11 +30,12 @@ export default function ClientesPage() {
     if (!confirmado) return;
 
     setDesactivandoId(id);
+    setDeactivateError(null);
     try {
       await clienteService.desactivar(id);
       setClientes((prev) => prev.filter((c) => c.id !== id));
     } catch (err) {
-      setError(parseApiError(err));
+      setDeactivateError(parseApiError(err).message);
     } finally {
       setDesactivandoId(null);
     }
@@ -55,6 +57,12 @@ export default function ClientesPage() {
             </button>
           )}
         </div>
+
+        {deactivateError && (
+          <p className="text-red-600 bg-red-50 border border-red-200 rounded px-3 py-2 mb-4">
+            {deactivateError}
+          </p>
+        )}
 
         {loading && <p className="text-gray-500">Cargando clientes...</p>}
         {error && <p className="text-red-600">{error.message}</p>}

@@ -12,6 +12,12 @@ import CategoriasPage from "../pages/CategoriasPage";
 import ProductosPage from "../pages/ProductosPage";
 import NuevoProductoPage from "../pages/NuevoProductoPage";
 import ProductoDetallePage from "../pages/ProductoDetallePage";
+import EmpleadosPage from "../pages/EmpleadosPage";
+import NuevoEmpleadoPage from "../pages/NuevoEmpleadoPage";
+import EmpleadoDetallePage from "../pages/EmpleadoDetallePage";
+import VentasPage from "../pages/VentasPage";
+import NuevaVentaPage from "../pages/NuevaVentaPage";
+import VentaDetallePage from "../pages/VentaDetallePage";
 
 export default function AppRoutes() {
   return (
@@ -21,6 +27,8 @@ export default function AppRoutes() {
 
       <Route element={<PrivateRoute />}>
         <Route path="/" element={<DashboardPage />} />
+        <Route path="/ventas" element={<VentasPage />} />
+        <Route path="/ventas/:id" element={<VentaDetallePage />} />
 
         <Route path="/perfil" element={<PerfilPage />} />
 
@@ -31,12 +39,21 @@ export default function AppRoutes() {
         <Route path="/productos" element={<ProductosPage />} />
         <Route path="/productos/:id" element={<ProductoDetallePage />} />
 
+        <Route path="/empleados" element={<EmpleadosPage />} />
+        <Route path="/empleados/:id" element={<EmpleadoDetallePage />} />
+
         <Route element={<RoleRoute rolesPermitidos={["ADMIN", "VENDEDOR"]} />}>
           <Route path="/clientes/nuevo" element={<NuevoClientePage />} />
         </Route>
-
+        <Route element={<RoleRoute rolesPermitidos={["ADMIN", "VENDEDOR"]} />}>
+        <Route path="/ventas/nueva" element={<NuevaVentaPage />} />
+      </Route>
         <Route element={<RoleRoute rolesPermitidos={["ADMIN", "BODEGUERO"]} />}>
           <Route path="/productos/nuevo" element={<NuevoProductoPage />} />
+        </Route>
+
+        <Route element={<RoleRoute rolesPermitidos={["ADMIN"]} />}>
+          <Route path="/empleados/nuevo" element={<NuevoEmpleadoPage />} />
         </Route>
       </Route>
 

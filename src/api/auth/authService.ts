@@ -3,6 +3,7 @@ import type {
   LoginDTO,
   RegisterDTO,
   ModificarUsuarioDTO,
+  ModificarCuentaDTO,
   DetallesUsuarioDTO,
   DatosJWTToken,
 } from "../../types/auth";
@@ -43,6 +44,17 @@ export const authService = {
   actualizarUsuario: async (username: string, datos: ModificarUsuarioDTO) => {
     const { data } = await authClient.put<DetallesUsuarioDTO>(
       `/usuarios/${encodeURIComponent(username)}`,
+      datos
+    );
+    return data;
+  },
+
+  // Solo un ADMIN puede llamar esto exitosamente (el backend lo restringe con
+  // @PreAuthorize) -- cambia el rol y/o habilita/deshabilita la cuenta de OTRO
+  // usuario. El propio backend rechaza que un admin se modifique a si mismo.
+  administrarCuenta: async (username: string, datos: ModificarCuentaDTO) => {
+    const { data } = await authClient.patch<DetallesUsuarioDTO>(
+      `/usuarios/${encodeURIComponent(username)}/cuenta`,
       datos
     );
     return data;

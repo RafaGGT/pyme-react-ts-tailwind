@@ -28,6 +28,14 @@ export interface ModificarUsuarioDTO {
   direccion?: string;
 }
 
+// Definimos la interfaz ModificarCuentaDTO que representa los datos que un ADMIN puede
+// modificar de la CUENTA de otro usuario (rol y habilitado) -- distinto de ModificarUsuarioDTO,
+// que es autoservicio de perfil y nunca toca estos dos campos.
+export interface ModificarCuentaDTO {
+  role?: Role;
+  habilitado?: boolean;
+}
+
 // Definimos la interfaz DetallesUsuarioDTO que representa los detalles de un usuario en la aplicación.
 export interface DetallesUsuarioDTO {
   id: number;

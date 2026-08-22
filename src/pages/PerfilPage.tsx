@@ -31,9 +31,26 @@ export default function PerfilPage() {
 
     setError(null);
     setExito(false);
+
+    // Solo mandamos al backend los campos que realmente cambiaron. El DTO ya
+    // soporta actualizacion parcial (los campos ausentes se ignoran), y esto
+    // evita reenviar el email sin cambios, que el backend interpreta como un
+    // intento de "cambiar" el email y choca contra si mismo al validar duplicados.
+    const cambios: ModificarUsuarioDTO = {};
+    if (datos.nombre !== usuario.nombre) cambios.nombre = datos.nombre;
+    if (datos.apellido !== usuario.apellido) cambios.apellido = datos.apellido;
+    if (datos.email !== usuario.email) cambios.email = datos.email;
+    if (datos.telefono !== usuario.telefono) cambios.telefono = datos.telefono;
+    if (datos.direccion !== usuario.direccion) cambios.direccion = datos.direccion;
+
+    if (Object.keys(cambios).length === 0) {
+      setExito(true);
+      return;
+    }
+
     setLoading(true);
     try {
-      const actualizado = await authService.actualizarUsuario(usuario.username, datos);
+      const actualizado = await authService.actualizarUsuario(usuario.username, cambios);
       setUsuario(actualizado);
       setExito(true);
     } catch (err) {

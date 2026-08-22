@@ -21,9 +21,13 @@ export default function DashboardPage() {
             <h3 className="font-semibold text-gray-800">Inventario</h3>
             <p className="text-sm text-gray-500 mt-1">Ver productos y stock</p>
           </div>
-          <div className="bg-white rounded-lg shadow p-5 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
+          <div onClick={() => navigate("/empleados")} className="bg-white rounded-lg shadow p-5 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
+            <h3 className="font-semibold text-gray-800">Empleados</h3>
+            <p className="text-sm text-gray-500 mt-1">Ver empleados y asistencia</p>
+          </div>
+         <div onClick={() => navigate("/ventas")} className="bg-white rounded-lg shadow p-5 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
             <h3 className="font-semibold text-gray-800">Ventas</h3>
-            <p className="text-sm text-gray-500 mt-1">Próximamente</p>
+            <p className="text-sm text-gray-500 mt-1">Registrar y consultar ventas</p>
           </div>
         </div>
       </main>

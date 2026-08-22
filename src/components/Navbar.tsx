@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import MarcarAsistencia from "./MarcarAsistencia";
 
 export default function Navbar() {
   const { usuario, logout } = useAuth();
@@ -14,6 +15,7 @@ export default function Navbar() {
           >
             <h1 className="text-lg font-bold text-cyan-800">PYME Manager</h1>
           </Link>
+           <MarcarAsistencia />
           <Link
             to="/perfil"
             className="text-sm font-semibold text-cyan-700 border border-cyan-700 hover:bg-cyan-50 py-2 px-4 rounded transition-colors"
