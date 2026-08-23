@@ -18,12 +18,15 @@ import EmpleadoDetallePage from "../pages/EmpleadoDetallePage";
 import VentasPage from "../pages/VentasPage";
 import NuevaVentaPage from "../pages/NuevaVentaPage";
 import VentaDetallePage from "../pages/VentaDetallePage";
+import FacturaDetallePage from "../pages/FacturaDetallePage";
 
 export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/registro" element={<RegisterPage />} />
+
+    { /* Rutas privadas protegidas por autenticación */ }
 
       <Route element={<PrivateRoute />}>
         <Route path="/" element={<DashboardPage />} />
@@ -41,6 +44,10 @@ export default function AppRoutes() {
 
         <Route path="/empleados" element={<EmpleadosPage />} />
         <Route path="/empleados/:id" element={<EmpleadoDetallePage />} />
+
+        <Route path="/facturas/:id" element={<FacturaDetallePage />} />
+
+      { /* Rutas protegidas por roles */ }
 
         <Route element={<RoleRoute rolesPermitidos={["ADMIN", "VENDEDOR"]} />}>
           <Route path="/clientes/nuevo" element={<NuevoClientePage />} />
