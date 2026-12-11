@@ -1,6 +1,6 @@
 # PYME Frontend
 
-[![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/) [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/) [![License](https://img.shields.io/badge/license-no%20license-red)](#licencia)
+[![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/) [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/) [![License](https://img.shields.io/badge/license-MIT-blue)](#licencia)
 
 Interfaz web para la gestión integral de una PYME: autenticación y perfiles de usuario, ventas, clientes, productos, categorías, empleados, facturas y control de asistencia.
 
@@ -239,7 +239,7 @@ Mantén los nombres y patrones existentes, conserva el tipado de TypeScript y se
 
 ## Licencia
 
-Este repositorio no declara una licencia actualmente. Añade un archivo de licencia si deseas definir cómo puede utilizarse, modificarse y redistribuirse el proyecto.
+Este proyecto está publicado bajo la licencia **MIT**. Consulta el archivo [LICENSE](LICENSE) para conocer los términos completos.
 
 ## Autor
 
